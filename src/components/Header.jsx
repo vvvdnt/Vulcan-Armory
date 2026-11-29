@@ -1,10 +1,8 @@
-export default function Header() {
+export default function Header({ cartCount }) {
   return (
-    <header className="header">
-      <h1>VULCAN ARMORY</h1>
-      <div className="cart">
-        CART <span className="cart-count">[0]</span>
-      </div>
+    <header>
+      <h1>Vulcan Armory</h1>
+      <span>CART [{cartCount}]</span>
     </header>
   );
 }

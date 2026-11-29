@@ -1,4 +1,4 @@
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, onAddToCart }) {
   const formattedPrice = product.price.toLocaleString('en-IN', {
     style: 'currency',
     currency: 'INR'
@@ -14,6 +14,12 @@ export default function ProductCard({ product }) {
         <span className="category">{product.category}</span>
         <h3>{product.title}</h3>
         <p className="price">{formattedPrice}</p>
+        <button 
+          className="add-to-cart-button" 
+          onClick={() => onAddToCart(product)}
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   );
