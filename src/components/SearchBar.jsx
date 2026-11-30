@@ -1,37 +1,28 @@
-export default function SearchBar({ 
-  searchQuery, 
-  setSearchQuery, 
-  selectedCategory, 
-  setSelectedCategory,
-  categories 
-}) {
+function SearchBar({ search, setSearch, selectedCategory, setSelectedCategory, categories = [] }) {
+  const allCategories = ['ALL', ...categories];
+
   return (
-    <div className="search-bar-container">
+    <div className="search-filter-container">
       <input
         type="text"
         className="search-input"
-        placeholder="Search armory requisitions..."
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
+        placeholder="SEARCH ARMORY REQUISITIONS..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
       />
-      
-      <div className="category-filters">
-        <button 
-          className={`category-button ${selectedCategory === 'All' ? 'active' : ''}`}
-          onClick={() => setSelectedCategory('All')}
-        >
-          ALL
-        </button>
-        {categories.map(category => (
-          <button 
-            key={category}
-            className={`category-button ${selectedCategory === category ? 'active' : ''}`}
-            onClick={() => setSelectedCategory(category)}
+      <div className="category-buttons">
+        {allCategories.map((cat) => (
+          <button
+            key={cat}
+            className={`category-btn ${selectedCategory === cat ? 'active' : ''}`}
+            onClick={() => setSelectedCategory(cat)}
           >
-            {category.toUpperCase()}
+            {cat.toUpperCase()}
           </button>
         ))}
       </div>
     </div>
   );
 }
+
+export default SearchBar;

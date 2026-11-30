@@ -1,8 +1,14 @@
-export default function Header({ cartCount }) {
+import { Link } from 'react-router-dom';
+
+function Header({ cartCount }) {
   return (
-    <header>
-      <h1>Vulcan Armory</h1>
-      <span>CART [{cartCount}]</span>
+    <header className="header">
+      <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+        <h1>VULCAN ARMORY</h1>
+      </Link>
+      <div className="cart-badge">CART [{cartCount}]</div>
     </header>
   );
 }
+
+export default Header;
